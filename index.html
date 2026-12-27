@@ -1430,7 +1430,11 @@
 
   <!-- JavaScript Logic -->
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz5Bpd-h7MxA4dpeU_OmtalSTG00APRKBKIIbM_KlfhF4FGLxBdsnaIOp_ZgqE3hksbMA/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwuQpFfoThHGQnxXd8uvzqb42FjOa1-oryRSmTzndowBiUBNIn4EVet-r-vymjDS-aBig/exec";
+
+    const PHOTO_MAX_DIMENSION = 480;
+    const PHOTO_JPEG_QUALITY = 0.55;
+    const PHOTO_TARGET_MAX_CHARS = 320000;
 
     const canvasHasDrawn = {
       sigCanvasStudent1: false,
@@ -1548,16 +1552,61 @@
       return parts.join('/');
     }
 
+    function compressImageDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let width = img.naturalWidth || img.width;
+          let height = img.naturalHeight || img.height;
+
+          if (width > height) {
+            if (width > PHOTO_MAX_DIMENSION) {
+              height = Math.round((height * PHOTO_MAX_DIMENSION) / width);
+              width = PHOTO_MAX_DIMENSION;
+            }
+          } else if (height > PHOTO_MAX_DIMENSION) {
+            width = Math.round((width * PHOTO_MAX_DIMENSION) / height);
+            height = PHOTO_MAX_DIMENSION;
+          }
+
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          let quality = PHOTO_JPEG_QUALITY;
+          let result = dataUrl;
+
+          for (let attempt = 0; attempt < 3; attempt++) {
+            canvas.width = Math.max(1, width);
+            canvas.height = Math.max(1, height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            result = canvas.toDataURL('image/jpeg', quality);
+
+            if (result.length <= PHOTO_TARGET_MAX_CHARS) break;
+            quality = Math.max(0.35, quality - 0.1);
+            width = Math.round(width * 0.8);
+            height = Math.round(height * 0.8);
+          }
+
+          resolve(result);
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
     function handlePhotoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
+        const compressedUrl = await compressImageDataUrl(e.target.result);
         const preview = document.getElementById('photoPreview');
         const placeholder = document.getElementById('photoPlaceholder');
         const box = document.getElementById('photoBox');
         if (preview) {
-          preview.src = e.target.result;
+          preview.src = compressedUrl;
           preview.style.display = 'block';
         }
         if (placeholder) placeholder.style.display = 'none';
@@ -1573,7 +1622,7 @@
       const camInput = document.getElementById('cameraInput');
       const galInput = document.getElementById('galleryInput');
       if (preview) {
-        preview.src = '';
+        preview.removeAttribute('src');
         preview.style.display = 'none';
       }
       if (placeholder) placeholder.style.display = 'flex';
@@ -1666,7 +1715,7 @@
       canvasHasDrawn[canvasId] = false;
     }
 
-    function dataUrlToPayload(dataUrl, fallbackMime = 'image/png') {
+    function dataUrlToPayload(dataUrl, fallbackMime = 'image/jpeg') {
       if (!dataUrl || !dataUrl.startsWith('data:')) return null;
       const commaIdx = dataUrl.indexOf(',');
       if (commaIdx === -1) return null;
@@ -1690,7 +1739,8 @@
       const checkedList = (name) =>
         Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
 
-      const photoSrc = document.getElementById('photoPreview')?.src || '';
+      const photoPreview = document.getElementById('photoPreview');
+      const photoSrc = (photoPreview && photoPreview.style.display !== 'none') ? photoPreview.getAttribute('src') || '' : '';
       const photoObj = dataUrlToPayload(photoSrc, 'image/jpeg');
 
       const sigCanvas = canvasHasDrawn.sigCanvasStudent1
