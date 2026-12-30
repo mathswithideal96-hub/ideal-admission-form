@@ -60,7 +60,7 @@
 
     .top-header-row {
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
       gap: 8px;
       width: 100%;
       margin-bottom: 4px;
@@ -71,22 +71,25 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
+    /* Compact outline fitted to the logo */
     .banner-wrapper {
       width: 100%;
-      border: 1.5px solid #d6007f;
-      background-color: #fef9c3;
-      padding: 3px 3px 0 3px;
+      border: 1px solid #d6007f;
+      border-radius: 4px;
+      background-color: #ffffff;
+      padding: 2px;
       margin-bottom: 2px;
       position: relative;
+      overflow: hidden;
     }
 
     .logo-banner-box {
       position: relative;
       width: 100%;
-      height: 29mm;
+      height: 22mm;
       background-color: #ffffff;
       display: flex;
       align-items: center;
@@ -105,11 +108,11 @@
       background-color: #d6007f;
       color: #ffffff;
       font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
-      padding: 4px 6px;
-      margin: 4px -4px 0 -4px;
+      padding: 3px 6px;
+      margin-top: 2px;
       letter-spacing: 0.2px;
     }
 
@@ -264,7 +267,7 @@
     .photo-box {
       flex: 0 0 34mm;
       width: 34mm;
-      height: 40mm;
+      height: 36mm;
       border: 1.5px solid #2A3B8F;
       background-color: #f8fafc;
       position: relative;
@@ -499,6 +502,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       width: 100%;
     }
@@ -511,6 +515,7 @@
       flex: 1 1 auto;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 5px;
       justify-content: flex-end;
     }
@@ -542,11 +547,11 @@
 
     .date-split input[type="text"].date-part.dd,
     .date-split input[type="text"].date-part.mm {
-      width: 22px;
+      width: 24px;
     }
 
     .date-split input[type="text"].date-part.yyyy {
-      width: 38px;
+      width: 42px;
     }
 
     .date-slash {
@@ -957,11 +962,32 @@
         flex-direction: column;
         align-items: center;
       }
+      .logo-banner-box {
+        height: 20mm;
+      }
       .form-main-grid {
         flex-wrap: wrap;
       }
+      .field-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
       .field-label {
         flex: 0 0 135px;
+      }
+      .date-pair {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .date-pair-admission {
+        justify-content: flex-start;
+        width: 100%;
+      }
+      .phone-boxes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
       }
       .form-side-col {
         flex: 1 1 100%;
@@ -1114,6 +1140,7 @@
             <div class="field-input-wrap">
               <label class="checkbox-label"><input type="radio" name="board" value="STATE BOARD"> STATE BOARD</label>
               <label class="checkbox-label"><input type="radio" name="board" value="CBSE"> CBSE</label>
+              <label class="checkbox-label"><input type="radio" name="board" value="HB"> HB</label>
               <label class="checkbox-label"><input type="radio" name="board" value="ICSE"> ICSE</label>
               <label class="checkbox-label"><input type="radio" name="board" value="ISC"> ISC</label>
             </div>
@@ -1397,6 +1424,14 @@
       <div class="p2-item">
         <span class="diamond-bullet">❖</span>
         <div class="color-maroon">தங்கள் மகள் / மகன் உடல்நிலை குறித்து ஏதேனும் கூற வேண்டியிருப்பின் சேர்க்கையின் போது தெரிவிக்கலாம்,</div>
+      </div>
+      <div class="p2-item">
+        <span class="diamond-bullet">❖</span>
+        <div class="color-maroon">தங்களது மகன் அல்லது மகள் முழு மதிப்பெண் அல்லது அதிக மதிப்பெண் பெறும்பட்சத்தில், அவர்களது புகைப்படத்தை விளம்பரத்திற்காகப் பயன்படுத்த தங்களது அனுமதி தேவைப்படுகிறது.</div>
+      </div>
+      <div class="p2-item">
+        <span class="diamond-bullet">❖</span>
+        <div class="color-maroon">தங்களால் பகிரப்படும் தனிப்பட்ட தகவல்கள் மற்றும் கையொப்பம் வேறு எங்கும் பகிரப்பட மாட்டாது.</div>
       </div>
       <div class="p2-heading-centered">உறுதிமொழி</div>
       <label class="p2-item" style="margin-top: 6px; cursor: pointer;">
@@ -1758,10 +1793,17 @@
         ? dataUrlToPayload(parentSigCanvas.toDataURL('image/png'), 'image/png')
         : null;
 
+      const selectedStandard = checkedRadio('standard');
+      const selectedBoard = checkedRadio('board');
+      const batchText = document.getElementById('batchInput')?.value.trim() || '';
+      const effectiveBatch = selectedBoard === 'HB'
+        ? (batchText ? `${batchText} (Hyper)` : 'Hyper Batch')
+        : batchText;
+
       const payload = {
         studentName: document.getElementById('studentNameTop')?.value.trim() || '',
-        standard: checkedRadio('standard'),
-        board: checkedRadio('board'),
+        standard: selectedStandard,
+        board: selectedBoard,
         subjects: checkedList('subjects').join(', '),
         optionalSubjects: document.getElementById('optionalSubjectInput')?.value.trim() || '',
         dob: getDateSplitValue('dob'),
@@ -1782,7 +1824,7 @@
           document.getElementById('addressLine1')?.value.trim() || '',
           document.getElementById('addressLine2')?.value.trim() || ''
         ].filter(Boolean).join(', '),
-        batch: document.getElementById('batchInput')?.value.trim() || '',
+        batch: effectiveBatch,
         referredBy: checkedList('referredBy').join(', '),
         photo: photoObj,
         studentSignature: studentSignatureObj,
