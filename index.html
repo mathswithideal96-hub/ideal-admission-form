@@ -61,9 +61,10 @@
 
     .a4-page {
       width: 210mm; max-width: 100%; min-height: 297mm; background-color: #ffffff;
-      padding: 8mm 10mm 9mm 10mm; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      padding: 8mm 10mm 8mm 10mm; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
       display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
     }
+
     .top-header-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; margin-bottom: 4px; }
     .top-header-left { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
     .banner-wrapper { width: 100%; border: 1px solid #d6007f; border-radius: 4px; background-color: #ffffff; padding: 2px; margin-bottom: 2px; overflow: hidden; }
@@ -96,7 +97,7 @@
     .field-row { display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.25; }
     .field-label { flex: 0 0 182px; font-weight: 600; color: #111827; }
     .field-colon { flex: 0 0 8px; font-weight: 700; }
-    .field-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .field-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     input[type="text"] {
       width: 100%; border: none; border-bottom: 1px solid #475569; background-color: transparent;
@@ -149,22 +150,29 @@
     .seal-box-2 { width: 112px; font-family: 'Times New Roman', serif; font-size: 10px; text-align: right; line-height: 1.5; }
     .seal-text { font-size: 10.5px; line-height: 1.4; text-align: justify; display: flex; align-items: center; }
 
-    .signature-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 6px 10px 2px 10px; gap: 20px; font-size: 13.5px; font-weight: 700; break-inside: avoid; page-break-inside: avoid; }
+    .signature-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 10px 10px 0 10px; margin-top: auto; gap: 20px; font-size: 13px; font-weight: 700;
+      break-inside: avoid; page-break-inside: avoid;
+    }
     .sig-box { display: flex; flex-direction: column; align-items: center; width: 240px; max-width: 48%; text-align: center; }
-    .sig-pad-wrap { position: relative; width: 100%; height: 70px; border: 1.5px dashed #64748b; border-radius: 6px; background: #f8fafc; margin-bottom: 4px; overflow: hidden; }
+    .sig-pad-wrap { position: relative; width: 100%; height: 68px; border: 1.5px dashed #64748b; border-radius: 6px; background: #f8fafc; margin-bottom: 3px; overflow: hidden; }
     .sig-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
     .sig-print-img { display: none; width: 100%; height: 100%; object-fit: contain; }
     .sig-clear-btn { position: absolute; top: 4px; right: 4px; padding: 2px 7px; font-size: 10px; font-weight: 600; font-family: system-ui, sans-serif; color: #475569; background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; z-index: 2; }
 
-    .page2-content { font-family: 'Noto Sans Tamil', sans-serif; font-size: 12.2px; line-height: 1.48; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
-    .p2-item { display: flex; align-items: flex-start; gap: 7px; text-align: justify; }
-    .p2-heading { color: #8B1E4B; font-weight: 700; font-size: 13px; margin-top: 3px; margin-bottom: -2px; }
-    .p2-heading-centered { color: #8B1E4B; font-weight: 700; font-size: 14.5px; text-align: center; text-decoration: underline; margin-top: 6px; }
+    .page2-content {
+      font-family: 'Noto Sans Tamil', sans-serif; font-size: 12.6px; line-height: 1.56;
+      display: flex; flex-direction: column; gap: 7px; padding-top: 2px; flex: 1 1 auto;
+    }
+    .p2-item { display: flex; align-items: flex-start; gap: 8px; text-align: justify; }
+    .p2-heading { color: #8B1E4B; font-weight: 700; font-size: 13.2px; margin-top: 5px; margin-bottom: 0; }
+    .p2-heading-centered { color: #8B1E4B; font-weight: 700; font-size: 14.8px; text-align: center; text-decoration: underline; margin-top: 10px; margin-bottom: 2px; }
     .color-maroon { color: #8B1E4B; font-weight: 600; }
-    .diamond-bullet { color: #2A3B8F; font-size: 13px; flex-shrink: 0; line-height: 1.4; }
-    .no-refund-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-    .no-refund-box { flex: 1; border: 1.5px solid #111827; padding: 6px 12px; text-align: center; font-weight: 700; font-size: 13px; background: #fff; }
-    .pledge-checkbox, .pledge-checkbox-box { width: 16px; height: 16px; accent-color: #8B1E4B; cursor: pointer; flex-shrink: 0; }
+    .diamond-bullet { color: #2A3B8F; font-size: 13px; flex-shrink: 0; line-height: 1.45; }
+    .no-refund-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; margin-bottom: 4px; }
+    .no-refund-box { flex: 1; border: 1.5px solid #111827; padding: 7px 12px; text-align: center; font-weight: 700; font-size: 13px; background: #fff; }
+    .pledge-checkbox, .pledge-checkbox-box { width: 16px; height: 16px; accent-color: #8B1E4B; cursor: pointer; flex-shrink: 0; margin-top: 3px; }
     .sig-pad-wrap.locked { border-color: #cbd5e1; background: #f1f5f9; }
     .sig-pad-wrap.locked .sig-canvas { pointer-events: none; opacity: 0.35; }
     .sig-lock-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 6px; text-align: center; font-family: 'Noto Sans Tamil', sans-serif; font-size: 10.5px; font-weight: 700; color: #475569; background: rgba(241,245,249,0.78); pointer-events: none; z-index: 3; }
@@ -188,14 +196,14 @@
       body { background: #fff !important; padding: 0 !important; margin: 0 !important; gap: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .toolbar, .submit-status, .no-print, .photo-controls-overlay, .photo-btn, .sig-clear-btn, .sig-lock-overlay, .sig-canvas { display: none !important; }
       .sig-print-img { display: block !important; opacity: 1 !important; }
-      .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; border-radius: 0 !important; background: transparent !important; opacity: 1 !important; overflow: visible !important; height: 62px !important; }
+      .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; border-radius: 0 !important; background: transparent !important; opacity: 1 !important; overflow: visible !important; height: 60px !important; }
       .a4-page { width: 200mm !important; max-width: 200mm !important; min-height: 284mm !important; height: auto !important; margin: 0 auto !important; padding: 4mm 6mm !important; box-shadow: none !important; overflow: visible !important; page-break-after: always; break-after: page; }
       .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
-      .page2-content { font-size: 11.4px !important; line-height: 1.42 !important; gap: 4px !important; }
-      .p2-heading { font-size: 12.2px !important; margin-top: 2px !important; }
-      .p2-heading-centered { font-size: 13.5px !important; margin-top: 4px !important; }
-      .no-refund-box { padding: 5px 10px !important; font-size: 12px !important; }
-      .signature-row { padding-top: 8px !important; padding-bottom: 2px !important; }
+      .page2-content { font-size: 11.7px !important; line-height: 1.48 !important; gap: 5px !important; }
+      .p2-heading { font-size: 12.4px !important; margin-top: 4px !important; }
+      .p2-heading-centered { font-size: 13.8px !important; margin-top: 7px !important; }
+      .no-refund-box { padding: 5px 10px !important; font-size: 12.2px !important; }
+      .signature-row { padding-top: 8px !important; padding-bottom: 0 !important; margin-top: auto !important; }
     }
   </style>
 </head>
@@ -271,6 +279,7 @@
               <label class="checkbox-label"><input type="radio" name="board" value="HB"> HB</label>
               <label class="checkbox-label"><input type="radio" name="board" value="ICSE"> ICSE</label>
               <label class="checkbox-label"><input type="radio" name="board" value="ISC"> ISC</label>
+              <label class="checkbox-label"><input type="radio" name="board" value="IGCSE"> IGCSE</label>
             </div>
           </div>
           <div class="field-row" style="align-items: flex-start;">
@@ -461,7 +470,7 @@
       <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">தங்களது மகன் அல்லது மகள் முழு மதிப்பெண் அல்லது அதிக மதிப்பெண் பெறும்பட்சத்தில், அவர்களது புகைப்படத்தை விளம்பரத்திற்காகப் பயன்படுத்த தங்களது அனுமதி தேவைப்படுகிறது.</div></div>
       <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">தங்களால் பகிரப்படும் தனிப்பட்ட தகவல்கள் மற்றும் கையொப்பம் வேறு எங்கும் பகிரப்பட மாட்டாது.</div></div>
       <div class="p2-heading-centered">உறுதிமொழி</div>
-      <label class="p2-item" style="margin-top: 3px; cursor: pointer;">
+      <label class="p2-item" style="margin-top: 2px; cursor: pointer;">
         <input type="checkbox" id="pledgeCheck1" class="pledge-checkbox" onchange="updatePledgeSignatureLock()">
         <div>நானும் எனது மகளும் / மகனும் தெளிவாக மேற்கூறிய கருத்துக்களை ஐயமின்றி புரிந்து கொண்டோம். என்னுடைய மகள் / மகன் முன்னேற்றத்திற்கு முழு ஒத்துழைப்பு அளிப்பேன் என உறுதி அளிக்கிறேன்.</div>
       </label>
@@ -494,7 +503,7 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwkmdM5i2kOzrpknWu1pj-2I27sWPeCcdXstEvNH__N9bi9n9WtjuR8KhbZCTk7uP0/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwdD74z7qMEgLN84Fw1NfVY6h50Qzz4atm5_LFbzntL11ByIJfaCsGUQPHko6GbUGu/exec";
 
     const PHOTO_MAX_DIMENSION = 480;
     const PHOTO_JPEG_QUALITY = 0.55;
