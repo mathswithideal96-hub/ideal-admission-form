@@ -370,22 +370,22 @@
       </div>
     </div>
 
-    <div class="signature-row">
+    <div class="signature-row tamil notranslate" translate="no">
       <div class="sig-box">
         <div class="sig-pad-wrap">
           <canvas id="sigCanvasStudent1" class="sig-canvas"></canvas>
-          <img id="sigImgStudent1" class="sig-print-img" alt="Student Signature">
+          <img id="sigImgStudent1" class="sig-print-img" alt="மாணவர் கையொப்பம்">
           <button type="button" class="sig-clear-btn no-print" onclick="clearSignature('sigCanvasStudent1')">Clear</button>
         </div>
-        <div class="sig-label">Student Signature</div>
+        <div class="sig-label">மாணவர் கையொப்பம்</div>
       </div>
       <div class="sig-box">
         <div class="sig-pad-wrap">
           <canvas id="sigCanvasParent1" class="sig-canvas"></canvas>
-          <img id="sigImgParent1" class="sig-print-img" alt="Parent Signature">
+          <img id="sigImgParent1" class="sig-print-img" alt="பெற்றோர் கையொப்பம்">
           <button type="button" class="sig-clear-btn no-print" onclick="clearSignature('sigCanvasParent1')">Clear</button>
         </div>
-        <div class="sig-label">Parent Signature</div>
+        <div class="sig-label">பெற்றோர் கையொப்பம்</div>
       </div>
     </div>
   </div>
@@ -642,20 +642,6 @@
       return null;
     }
 
-    async function renderSinglePageToPdf_(worker, pageEl, isFirstPage) {
-      const h2cOpt = { scale: 1.4, useCORS: true, logging: false, windowWidth: 794 };
-      const canvas = await html2pdf().set({ html2canvas: h2cOpt }).from(pageEl).toCanvas().get('canvas');
-      const imgData = canvas.toDataURL('image/jpeg', 0.88);
-      const pdf = await worker.get('pdf');
-      if (!isFirstPage) pdf.addPage('a4', 'portrait');
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const margin = 4;
-      const drawW = pageW - margin * 2;
-      const drawH = Math.min(pageH - margin * 2, (canvas.height * drawW) / canvas.width);
-      pdf.addImage(imgData, 'JPEG', margin, margin, drawW, drawH);
-    }
-
     async function generateFormPdfPayload_() {
       if (typeof html2pdf === 'undefined') return null;
       prepareSignaturesForPrint();
@@ -683,7 +669,6 @@
         const drawH1 = Math.min(pageH - margin * 2, (c1.height * drawW) / c1.width);
         pdf.addImage(c1.toDataURL('image/jpeg', 0.88), 'JPEG', margin, margin, drawW, drawH1);
 
-        // Explicitly render Page 2 as a second A4 page
         const c2 = await html2pdf().set({
           html2canvas: { scale: 1.4, useCORS: true, logging: false, windowWidth: 794 }
         }).from(page2).toCanvas().get('canvas');
