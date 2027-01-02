@@ -39,6 +39,7 @@
     }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-clear { background-color: #475569; color: #f8fafc; }
+    .btn-view { background-color: #0f766e; color: #ffffff; }
     .btn-submit { background-color: #16a34a; color: #ffffff; }
     .btn-print { background-color: #2563eb; color: #ffffff; }
 
@@ -184,40 +185,47 @@
     body.pdf-mode .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; background: transparent !important; opacity: 1 !important; }
     body.pdf-mode .a4-page { box-shadow: none !important; margin: 0 !important; overflow: visible !important; }
 
+    /* Mobile layout ONLY when not forcing desktop mode */
     @media screen and (max-width: 768px) {
-      body { padding: 8px 6px 32px 6px; gap: 12px; }
-      .toolbar { padding: 10px; }
-      .toolbar-actions { width: 100%; }
-      .btn { flex: 1 1 auto; justify-content: center; }
-      .a4-page { width: 100%; min-height: auto; padding: 12px 10px; gap: 14px; }
-      .top-header-row { flex-direction: column; align-items: center; }
-      .logo-banner-box { height: 64px; }
-      .magenta-bar { font-size: 10px; }
-      .photo-box { width: 130px; height: 145px; flex: 0 0 auto; }
-      .form-main-grid { flex-direction: column; gap: 12px; }
-      .field-row { flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
-      .field-label { flex: none; font-size: 13px; color: #1e3a5f; }
-      .field-colon { display: none; }
-      .field-input-wrap { gap: 8px 12px; }
-      .checkbox-label { font-size: 13px; }
-      .occ-row { flex-wrap: wrap; gap: 6px; }
-      .occ-row > input[type="text"] { flex: 1 1 100%; }
-      .phone-boxes { flex-direction: column; align-items: stretch; gap: 6px; }
-      .phone-box { height: 34px; }
-      .form-side-col { flex: none; width: 100%; }
-      .referred-list { flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
-      .parent-info-row { flex-direction: column; align-items: stretch; gap: 3px; }
-      .parent-info-row input[type="text"] { max-width: 100% !important; }
-      .blank-day { width: 90px; margin: 2px 0; }
-      .seal-grid { grid-template-columns: 1fr; gap: 8px; }
-      .seal-box-1, .seal-box-2 { width: 100%; text-align: center; }
-      .signature-row { flex-direction: column; align-items: stretch; gap: 14px; padding: 8px 0 0 0; }
-      .sig-box { width: 100%; max-width: 100%; }
-      .sig-pad-wrap { height: 84px; }
-      .page2-content { font-size: 13px; line-height: 1.6; gap: 9px; }
-      .no-refund-row { align-items: flex-start; }
-      .no-refund-box { font-size: 12.5px; text-align: left; }
+      body:not(.force-desktop) { padding: 8px 6px 32px 6px; gap: 12px; }
+      body:not(.force-desktop) .toolbar { padding: 10px; }
+      body:not(.force-desktop) .toolbar-actions { width: 100%; }
+      body:not(.force-desktop) .btn { flex: 1 1 auto; justify-content: center; }
+      body:not(.force-desktop) .a4-page { width: 100%; min-height: auto; padding: 12px 10px; gap: 14px; }
+      body:not(.force-desktop) .top-header-row { flex-direction: column; align-items: center; }
+      body:not(.force-desktop) .logo-banner-box { height: 64px; }
+      body:not(.force-desktop) .magenta-bar { font-size: 10px; }
+      body:not(.force-desktop) .photo-box { width: 130px; height: 145px; flex: 0 0 auto; }
+      body:not(.force-desktop) .form-main-grid { flex-direction: column; gap: 12px; }
+      body:not(.force-desktop) .field-row { flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+      body:not(.force-desktop) .field-label { flex: none; font-size: 13px; color: #1e3a5f; }
+      body:not(.force-desktop) .field-colon { display: none; }
+      body:not(.force-desktop) .field-input-wrap { gap: 8px 12px; }
+      body:not(.force-desktop) .checkbox-label { font-size: 13px; }
+      body:not(.force-desktop) .occ-row { flex-wrap: wrap; gap: 6px; }
+      body:not(.force-desktop) .occ-row > input[type="text"] { flex: 1 1 100%; }
+      body:not(.force-desktop) .phone-boxes { flex-direction: column; align-items: stretch; gap: 6px; }
+      body:not(.force-desktop) .phone-box { height: 34px; }
+      body:not(.force-desktop) .form-side-col { flex: none; width: 100%; }
+      body:not(.force-desktop) .referred-list { flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
+      body:not(.force-desktop) .parent-info-row { flex-direction: column; align-items: stretch; gap: 3px; }
+      body:not(.force-desktop) .parent-info-row input[type="text"] { max-width: 100% !important; }
+      body:not(.force-desktop) .blank-day { width: 90px; margin: 2px 0; }
+      body:not(.force-desktop) .seal-grid { grid-template-columns: 1fr; gap: 8px; }
+      body:not(.force-desktop) .seal-box-1, body:not(.force-desktop) .seal-box-2 { width: 100%; text-align: center; }
+      body:not(.force-desktop) .signature-row { flex-direction: column; align-items: stretch; gap: 14px; padding: 8px 0 0 0; }
+      body:not(.force-desktop) .sig-box { width: 100%; max-width: 100%; }
+      body:not(.force-desktop) .sig-pad-wrap { height: 84px; }
+      body:not(.force-desktop) .page2-content { font-size: 13px; line-height: 1.6; gap: 9px; }
+      body:not(.force-desktop) .no-refund-row { align-items: flex-start; }
+      body:not(.force-desktop) .no-refund-box { font-size: 12.5px; text-align: left; }
     }
+
+    /* Forced Desktop View on Mobile / Tablet */
+    body.force-desktop { overflow-x: auto; align-items: flex-start; }
+    body.force-desktop .toolbar,
+    body.force-desktop .submit-status,
+    body.force-desktop .a4-page { width: 210mm; min-width: 210mm; max-width: 210mm; flex-shrink: 0; }
 
     @page { size: A4; margin: 5mm; }
     @media print {
@@ -239,6 +247,7 @@
   <div class="toolbar no-print">
     <div class="toolbar-title">Bharathi's Ideal Coaching Centre — Admission Form</div>
     <div class="toolbar-actions">
+      <button type="button" class="btn btn-view" id="viewModeBtn" onclick="toggleDesktopView()">🖥️ Desktop View</button>
       <button type="button" class="btn btn-clear" onclick="resetForm()">↺ Reset Form</button>
       <button type="button" class="btn btn-submit" id="submitSheetBtn" onclick="submitToGoogleSheet()">📤 Submit to Sheet + PDF</button>
       <button type="button" class="btn btn-print" onclick="handlePrintClick()">🖨️ Print / Save PDF</button>
@@ -477,6 +486,7 @@
     const PHOTO_JPEG_QUALITY = 0.65;
     const PHOTO_TARGET_MAX_CHARS = 320000;
     let latestPhotoDataUrl = '';
+    let isDesktopForced = false;
 
     const canvasHasDrawn = { sigCanvasStudent1: false, sigCanvasParent1: false, sigCanvasStudent2: false, sigCanvasParent2: false };
     const SIG_PAIRS = [
@@ -485,6 +495,14 @@
       { canvasId: 'sigCanvasStudent2', imgId: 'sigImgStudent2' },
       { canvasId: 'sigCanvasParent2', imgId: 'sigImgParent2' }
     ];
+
+    function toggleDesktopView() {
+      isDesktopForced = !isDesktopForced;
+      document.body.classList.toggle('force-desktop', isDesktopForced);
+      const btn = document.getElementById('viewModeBtn');
+      if (btn) btn.textContent = isDesktopForced ? '📱 Mobile View' : '🖥️ Desktop View';
+      window.dispatchEvent(new Event('resize'));
+    }
 
     async function prepareSignaturesForPrint() {
       const promises = SIG_PAIRS.map(async ({ canvasId, imgId }) => {
