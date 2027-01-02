@@ -8,204 +8,149 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #e5e7eb;
-      font-family: 'Times New Roman', Georgia, serif;
-      color: #111827;
-      padding: 16px 8px 40px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      -webkit-font-smoothing: antialiased;
+      background-color: #e5e7eb; font-family: 'Times New Roman', Georgia, serif; color: #111827;
+      padding: 16px 8px 40px 8px; display: flex; flex-direction: column; align-items: center; gap: 20px;
     }
     .tamil { font-family: 'Noto Sans Tamil', 'Nirmala UI', sans-serif; }
-
     .toolbar {
-      width: 210mm;
-      max-width: 100%;
-      background-color: #1e293b;
-      color: #f8fafc;
-      padding: 10px 14px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      width: 210mm; max-width: 100%; background-color: #1e293b; color: #f8fafc;
+      padding: 10px 14px; border-radius: 8px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
-    .toolbar-title { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; font-weight: 700; }
+    .toolbar-title { font-family: system-ui, sans-serif; font-size: 14px; font-weight: 700; }
     .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: none; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .btn { border: none; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-clear { background-color: #475569; color: #f8fafc; }
     .btn-submit { background-color: #16a34a; color: #ffffff; }
     .btn-print { background-color: #2563eb; color: #ffffff; }
 
     .submit-status {
-      width: 210mm; max-width: 100%; font-family: 'Noto Sans Tamil', 'Nirmala UI', system-ui, sans-serif;
+      width: 210mm; max-width: 100%; font-family: 'Noto Sans Tamil', system-ui, sans-serif;
       font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 6px; display: none;
     }
     .submit-status.success { display: block; background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .submit-status.error { display: block; background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .phone-box.is-invalid { border-color: #dc2626 !important; background-color: #fef2f2 !important; box-shadow: 0 0 0 1px #dc2626; }
+    .phone-box.is-invalid { border-color: #dc2626 !important; background-color: #fef2f2 !important; }
     .phone-error-msg { color: #dc2626; font-family: 'Noto Sans Tamil', sans-serif; font-size: 10.5px; font-weight: 600; margin-top: 2px; display: none; }
     .phone-error-msg.visible { display: block; }
 
     .a4-page {
       width: 210mm; max-width: 100%; min-height: 297mm; background-color: #ffffff;
-      padding: 8mm 10mm 8mm 10mm; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+      padding: 8mm 10mm; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
     }
-
     .top-header-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; margin-bottom: 4px; }
-    .top-header-left { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-    .banner-wrapper { width: 100%; border: 1px solid #d6007f; border-radius: 4px; background-color: #ffffff; padding: 2px; margin-bottom: 2px; overflow: hidden; }
-    .logo-banner-box { width: 100%; height: 22mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .logo-banner-img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .magenta-bar { background-color: #d6007f; color: #ffffff; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-align: center; padding: 3px 6px; margin-top: 2px; }
-    .address-block { width: 100%; text-align: center; padding: 3px 4px 2px 4px; }
-    .address-text { font-size: 12.5px; font-weight: 600; color: #111827; line-height: 1.25; }
-    .phone-text { font-size: 13px; font-weight: 700; color: #111827; line-height: 1.25; }
+    .top-header-left { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .banner-wrapper { width: 100%; border: 1px solid #d6007f; border-radius: 4px; background: #fff; padding: 2px; margin-bottom: 2px; }
+    .logo-banner-box { width: 100%; height: 22mm; display: flex; align-items: center; justify-content: center; }
+    .logo-banner-img { width: 100%; height: 100%; object-fit: contain; }
+    .magenta-bar { background: #d6007f; color: #fff; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; text-align: center; padding: 3px 6px; margin-top: 2px; }
+    .address-block { width: 100%; text-align: center; padding: 3px 4px 2px; }
+    .address-text { font-size: 12.5px; font-weight: 600; }
+    .phone-text { font-size: 13px; font-weight: 700; }
 
     .photo-box {
-      flex: 0 0 34mm; width: 34mm; height: 36mm; border: 1.5px solid #2A3B8F; background-color: #f8fafc;
+      flex: 0 0 34mm; width: 34mm; height: 36mm; border: 1.5px solid #2A3B8F; background: #f8fafc;
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
     }
     .photo-preview { width: 100%; height: 100%; object-fit: cover; display: none; }
     .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px; width: 100%; }
-    .photo-label { font-size: 12px; font-weight: 700; color: #1e293b; }
+    .photo-label { font-size: 12px; font-weight: 700; }
     .photo-btn { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 600; padding: 4px 5px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; width: 92%; }
-    .photo-btn-camera { background-color: #2A3B8F; color: #ffffff; border-color: #2A3B8F; }
-    .photo-controls-overlay { position: absolute; inset: 0; background-color: rgba(15, 23, 42, 0.72); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .photo-btn-camera { background: #2A3B8F; color: #fff; border-color: #2A3B8F; }
+    .photo-controls-overlay { position: absolute; inset: 0; background: rgba(15,23,42,0.72); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
     .photo-box.has-photo:hover .photo-controls-overlay { display: flex; }
     .overlay-btn { font-family: system-ui, sans-serif; font-size: 9.5px; font-weight: 600; padding: 4px 7px; border: none; border-radius: 4px; background: #fff; cursor: pointer; width: 88%; }
     .hidden-file-input { display: none; }
 
     .blue-divider { border: none; border-top: 1.5px solid #2A3B8F; margin: 5px 0; }
     .blue-divider-double { border: none; border-top: 3px double #2A3B8F; margin: 6px 0; }
-
     .form-main-grid { display: flex; align-items: flex-start; gap: 10px; width: 100%; }
-    .form-fields-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-    .field-row { display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 1.25; }
-    .field-label { flex: 0 0 182px; font-weight: 600; color: #111827; }
+    .form-fields-col { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px; }
+    .field-row { display: flex; align-items: center; gap: 5px; font-size: 12.5px; }
+    .field-label { flex: 0 0 182px; font-weight: 600; }
     .field-colon { flex: 0 0 8px; font-weight: 700; }
-    .field-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-
-    input[type="text"] {
-      width: 100%; border: none; border-bottom: 1px solid #475569; background-color: transparent;
-      font-family: inherit; font-size: 12.5px; color: #0f172a; padding: 1px 3px; outline: none;
-    }
-    input[type="text"]:focus { border-bottom-color: #2A3B8F; background-color: #f8fafc; }
+    .field-input-wrap { flex: 1 1 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    input[type="text"] { width: 100%; border: none; border-bottom: 1px solid #475569; background: transparent; font-family: inherit; font-size: 12.5px; padding: 1px 3px; outline: none; }
 
     .checkbox-label { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; cursor: pointer; }
     .checkbox-label.is-disabled { opacity: 0.45; cursor: not-allowed; color: #64748b; }
-    .checkbox-label input[type="checkbox"] { width: 12.5px; height: 12.5px; accent-color: #2A3B8F; cursor: pointer; }
-    .checkbox-label input[type="checkbox"]:disabled { cursor: not-allowed; }
+    .checkbox-label input[type="checkbox"] { width: 12.5px; height: 12.5px; accent-color: #2A3B8F; }
     .checkbox-label input[type="radio"] {
       -webkit-appearance: none; appearance: none; width: 12.5px; height: 12.5px;
-      border: 1.5px solid #475569; border-radius: 2px; background: #fff; cursor: pointer;
-      display: inline-grid; place-content: center; flex-shrink: 0;
+      border: 1.5px solid #475569; border-radius: 2px; background: #fff; display: inline-grid; place-content: center;
     }
-    .checkbox-label input[type="radio"]:checked { background-color: #2A3B8F; border-color: #2A3B8F; }
-    .checkbox-label input[type="radio"]:checked::after { content: "✓"; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 1; }
+    .checkbox-label input[type="radio"]:checked { background: #2A3B8F; border-color: #2A3B8F; }
+    .checkbox-label input[type="radio"]:checked::after { content: "✓"; color: #fff; font-size: 9.5px; font-weight: 900; }
 
-    .date-split { display: inline-flex; align-items: center; border-bottom: 1px solid #475569; padding-bottom: 1px; gap: 1px; }
-    .date-split input[type="text"].date-part { border: none; background: transparent; text-align: center; padding: 1px 0; font-size: 12px; outline: none; }
+    .date-split { display: inline-flex; align-items: center; border-bottom: 1px solid #475569; gap: 1px; }
+    .date-split input[type="text"].date-part { border: none; text-align: center; font-size: 12px; }
     .date-split input[type="text"].date-part.dd, .date-split input[type="text"].date-part.mm { width: 24px; }
     .date-split input[type="text"].date-part.yyyy { width: 42px; }
-    .date-slash { font-size: 12px; font-weight: 700; color: #334155; }
+    .phone-boxes { display: flex; gap: 8px; width: 100%; }
+    .phone-box { flex: 1; display: flex; align-items: center; border: 1px solid #111827; height: 22px; background: #fff; }
+    .phone-num-tag { width: 19px; height: 100%; border-right: 1px solid #111827; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; background: #f8fafc; }
+    .phone-box input[type="text"] { border-bottom: none; height: 100%; padding: 0 5px; }
 
-    .phone-boxes { display: flex; align-items: center; gap: 8px; width: 100%; }
-    .phone-box { flex: 1 1 0; display: flex; align-items: center; border: 1px solid #111827; height: 22px; background: #fff; }
-    .phone-num-tag { width: 19px; height: 100%; border-right: 1px solid #111827; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; background: #f8fafc; flex-shrink: 0; }
-    .phone-box input[type="text"] { border-bottom: none; height: 100%; padding: 0 5px; font-size: 12.5px; }
-
-    .form-side-col { flex: 0 0 155px; width: 155px; display: flex; flex-direction: column; gap: 6px; }
-    .referred-box { width: 100%; border: 1.5px solid #C0262D; border-radius: 2px; background: #fff; overflow: hidden; }
+    .form-side-col { flex: 0 0 155px; width: 155px; }
+    .referred-box { border: 1.5px solid #C0262D; border-radius: 2px; background: #fff; overflow: hidden; }
     .referred-header { background: #C0262D; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; padding: 4px 6px; }
     .referred-list { padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: #C0262D; font-weight: 600; }
-    .referred-list .checkbox-label { align-items: flex-start; color: #C0262D; }
-    .referred-list input[type="checkbox"] { accent-color: #C0262D; margin-top: 1px; }
+    .referred-list input[type="checkbox"] { accent-color: #C0262D; }
 
-    .maroon-banner-wrap { display: flex; justify-content: center; margin: 2px 0 6px 0; }
+    .maroon-banner-wrap { display: flex; justify-content: center; margin: 2px 0 6px; }
     .maroon-banner { background: #8B1E4B; color: #fff; font-family: 'Noto Sans Tamil', sans-serif; font-size: 13.5px; font-weight: 700; padding: 3px 18px; border-radius: 14px; }
     .parent-info-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 12.5px; font-weight: 700; }
     .parent-info-label { min-width: 112px; }
     .qa-block { margin-top: 4px; font-size: 12px; line-height: 1.45; }
     .qa-question { color: #8B1E4B; font-weight: 700; }
     .qa-answer { display: flex; align-items: flex-start; gap: 6px; }
-    .arrow-bullet { color: #8B1E4B; font-size: 11.5px; flex-shrink: 0; margin-top: 1px; }
+    .arrow-bullet { color: #8B1E4B; font-size: 11.5px; flex-shrink: 0; }
     .blank-day { display: inline-block; width: 85px; border-bottom: 1px dotted #111827; text-align: center; font-size: 11.5px; }
 
-    .seal-grid { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 7px; margin-top: 7px; font-family: 'Noto Sans Tamil', sans-serif; font-size: 10.5px; line-height: 1.4; }
+    .seal-grid { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 7px; margin-top: 7px; font-family: 'Noto Sans Tamil', sans-serif; font-size: 10.5px; }
     .seal-box { border: 1.5px solid #2A3B8F; background: #f8fafc; padding: 5px 7px; color: #8B1E4B; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
     .seal-box-1 { width: 118px; text-align: center; font-family: 'Times New Roman', serif; }
     .seal-date-input { border: none; border-top: 1px solid #8B1E4B; border-bottom: 1px solid #8B1E4B; background: transparent; padding: 2px 0; margin: 2px 0; font-size: 11.5px; font-weight: 700; color: #2A3B8F; text-align: center; }
-    .seal-box-2 { width: 112px; font-family: 'Times New Roman', serif; font-size: 10px; text-align: right; line-height: 1.5; }
-    .seal-text { font-size: 10.5px; line-height: 1.4; text-align: justify; display: flex; align-items: center; }
+    .seal-box-2 { width: 112px; font-family: 'Times New Roman', serif; font-size: 10px; text-align: right; }
+    .seal-text { font-size: 10.5px; text-align: justify; display: flex; align-items: center; }
 
-    .signature-row {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      padding: 10px 10px 0 10px; margin-top: auto; gap: 20px; font-size: 13px; font-weight: 700;
-      break-inside: avoid; page-break-inside: avoid;
-    }
-    .sig-box { display: flex; flex-direction: column; align-items: center; width: 240px; max-width: 48%; text-align: center; }
+    .signature-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 10px 0; margin-top: auto; gap: 20px; font-size: 13px; font-weight: 700; }
+    .sig-box { display: flex; flex-direction: column; align-items: center; width: 240px; max-width: 48%; }
     .sig-pad-wrap { position: relative; width: 100%; height: 68px; border: 1.5px dashed #64748b; border-radius: 6px; background: #f8fafc; margin-bottom: 3px; overflow: hidden; }
     .sig-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
     .sig-print-img { display: none; width: 100%; height: 100%; object-fit: contain; }
-    .sig-clear-btn { position: absolute; top: 4px; right: 4px; padding: 2px 7px; font-size: 10px; font-weight: 600; font-family: system-ui, sans-serif; color: #475569; background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; z-index: 2; }
+    .sig-clear-btn { position: absolute; top: 4px; right: 4px; padding: 2px 7px; font-size: 10px; font-weight: 600; background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; z-index: 2; }
 
-    .page2-content {
-      font-family: 'Noto Sans Tamil', sans-serif; font-size: 12.6px; line-height: 1.56;
-      display: flex; flex-direction: column; gap: 7px; padding-top: 2px; flex: 1 1 auto;
-    }
+    .page2-content { font-family: 'Noto Sans Tamil', sans-serif; font-size: 12.6px; line-height: 1.56; display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; }
     .p2-item { display: flex; align-items: flex-start; gap: 8px; text-align: justify; }
-    .p2-heading { color: #8B1E4B; font-weight: 700; font-size: 13.2px; margin-top: 5px; margin-bottom: 0; }
-    .p2-heading-centered { color: #8B1E4B; font-weight: 700; font-size: 14.8px; text-align: center; text-decoration: underline; margin-top: 10px; margin-bottom: 2px; }
+    .p2-heading { color: #8B1E4B; font-weight: 700; font-size: 13.2px; margin-top: 5px; }
+    .p2-heading-centered { color: #8B1E4B; font-weight: 700; font-size: 14.8px; text-align: center; text-decoration: underline; margin-top: 10px; }
     .color-maroon { color: #8B1E4B; font-weight: 600; }
-    .diamond-bullet { color: #2A3B8F; font-size: 13px; flex-shrink: 0; line-height: 1.45; }
-    .no-refund-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; margin-bottom: 4px; }
+    .diamond-bullet { color: #2A3B8F; font-size: 13px; flex-shrink: 0; }
+    .no-refund-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
     .no-refund-box { flex: 1; border: 1.5px solid #111827; padding: 7px 12px; text-align: center; font-weight: 700; font-size: 13px; background: #fff; }
-    .pledge-checkbox, .pledge-checkbox-box { width: 16px; height: 16px; accent-color: #8B1E4B; cursor: pointer; flex-shrink: 0; margin-top: 3px; }
+    .pledge-checkbox, .pledge-checkbox-box { width: 16px; height: 16px; accent-color: #8B1E4B; cursor: pointer; flex-shrink: 0; }
     .sig-pad-wrap.locked { border-color: #cbd5e1; background: #f1f5f9; }
     .sig-pad-wrap.locked .sig-canvas { pointer-events: none; opacity: 0.35; }
     .sig-lock-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 6px; text-align: center; font-family: 'Noto Sans Tamil', sans-serif; font-size: 10.5px; font-weight: 700; color: #475569; background: rgba(241,245,249,0.78); pointer-events: none; z-index: 3; }
     .sig-pad-wrap:not(.locked) .sig-lock-overlay { display: none; }
 
-    @media screen and (max-width: 720px) {
-      .a4-page { width: 100%; min-height: auto; padding: 10px 8px; }
-      .top-header-row { flex-direction: column; align-items: center; }
-      .form-main-grid { flex-wrap: wrap; }
-      .field-row { flex-wrap: wrap; align-items: flex-start; }
-      .field-label { flex: 0 0 135px; }
-      .phone-boxes { flex-direction: column; align-items: stretch; }
-      .form-side-col { flex: 1 1 100%; width: 100%; }
-      .seal-grid { grid-template-columns: auto 1fr; }
-      .signature-row { flex-wrap: wrap; justify-content: center; }
-      .sig-box { width: 100%; max-width: 280px; }
-    }
+    body.pdf-mode .no-print, body.pdf-mode .sig-canvas, body.pdf-mode .sig-lock-overlay { display: none !important; }
+    body.pdf-mode .sig-print-img { display: block !important; }
+    body.pdf-mode .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; background: transparent !important; }
 
-    @page { size: A4; margin: 5mm; }
     @media print {
-      body { background: #fff !important; padding: 0 !important; margin: 0 !important; gap: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .toolbar, .submit-status, .no-print, .photo-controls-overlay, .photo-btn, .sig-clear-btn, .sig-lock-overlay, .sig-canvas { display: none !important; }
-      .sig-print-img { display: block !important; opacity: 1 !important; }
-      .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; border-radius: 0 !important; background: transparent !important; opacity: 1 !important; overflow: visible !important; height: 60px !important; }
-      .a4-page { width: 200mm !important; max-width: 200mm !important; min-height: 284mm !important; height: auto !important; margin: 0 auto !important; padding: 4mm 6mm !important; box-shadow: none !important; overflow: visible !important; page-break-after: always; break-after: page; }
-      .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
-      .page2-content { font-size: 11.7px !important; line-height: 1.48 !important; gap: 5px !important; }
-      .p2-heading { font-size: 12.4px !important; margin-top: 4px !important; }
-      .p2-heading-centered { font-size: 13.8px !important; margin-top: 7px !important; }
-      .no-refund-box { padding: 5px 10px !important; font-size: 12.2px !important; }
-      .signature-row { padding-top: 8px !important; padding-bottom: 0 !important; margin-top: auto !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .toolbar, .submit-status, .no-print, .sig-canvas, .sig-lock-overlay { display: none !important; }
+      .sig-print-img { display: block !important; }
+      .a4-page { box-shadow: none !important; page-break-after: always; }
     }
   </style>
 </head>
@@ -214,7 +159,7 @@
     <div class="toolbar-title">Bharathi's Ideal Coaching Centre — Admission Form</div>
     <div class="toolbar-actions">
       <button type="button" class="btn btn-clear" onclick="resetForm()">↺ Reset Form</button>
-      <button type="button" class="btn btn-submit" id="submitSheetBtn" onclick="submitToGoogleSheet()">📤 Submit to Sheet</button>
+      <button type="button" class="btn btn-submit" id="submitSheetBtn" onclick="submitToGoogleSheet()">📤 Submit to Sheet + PDF</button>
       <button type="button" class="btn btn-print" onclick="handlePrintClick()">🖨️ Print / Save PDF</button>
     </div>
   </div>
@@ -226,12 +171,8 @@
       <div class="top-header-row">
         <div class="top-header-left">
           <div class="banner-wrapper">
-            <div class="logo-banner-box">
-              <img id="headerLogoImg" class="logo-banner-img" src="logo.jpeg" alt="Bharathi's Ideal Coaching Centre Logo">
-            </div>
-            <div class="magenta-bar">
-              Professional Institute For VIII, IX, X, XI, XII Std Mathematics &amp; Competitive Exams
-            </div>
+            <div class="logo-banner-box"><img id="headerLogoImg" class="logo-banner-img" src="logo.jpeg" alt="Logo"></div>
+            <div class="magenta-bar">Professional Institute For VIII, IX, X, XI, XII Std Mathematics &amp; Competitive Exams</div>
           </div>
           <div class="address-block">
             <div class="address-text">332, P.W.D. Road, Chithambara Nagar Junction, Nagercoil-2.</div>
@@ -259,10 +200,7 @@
 
       <div class="form-main-grid">
         <div class="form-fields-col">
-          <div class="field-row">
-            <span class="field-label">Name</span><span class="field-colon">:</span>
-            <div class="field-input-wrap"><input type="text" id="studentNameTop" oninput="syncStudentName(this.value)"></div>
-          </div>
+          <div class="field-row"><span class="field-label">Name</span><span class="field-colon">:</span><div class="field-input-wrap"><input type="text" id="studentNameTop" oninput="syncStudentName(this.value)"></div></div>
           <div class="field-row">
             <span class="field-label">Standard</span><span class="field-colon">:</span>
             <div class="field-input-wrap">
@@ -284,28 +222,23 @@
               <label class="checkbox-label"><input type="radio" name="board" value="IGCSE"> IGCSE</label>
             </div>
           </div>
-          <div class="field-row" style="align-items: flex-start;">
-            <span class="field-label" style="padding-top: 1px;">Subjects</span><span class="field-colon" style="padding-top: 1px;">:</span>
-            <div class="field-input-wrap" style="row-gap: 4px; column-gap: 10px;">
-              <label class="checkbox-label is-disabled" title="Disabled"><input type="checkbox" name="subjects" value="Tamil" disabled> Tamil</label>
-              <label class="checkbox-label is-disabled" title="Disabled"><input type="checkbox" name="subjects" value="English" disabled> English</label>
+          <div class="field-row" style="align-items:flex-start;">
+            <span class="field-label">Subjects</span><span class="field-colon">:</span>
+            <div class="field-input-wrap" style="row-gap:4px;column-gap:10px;">
+              <label class="checkbox-label is-disabled"><input type="checkbox" name="subjects" value="Tamil" disabled> Tamil</label>
+              <label class="checkbox-label is-disabled"><input type="checkbox" name="subjects" value="English" disabled> English</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Maths"> Maths</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Science"> Science</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Social Science"> Social Science</label>
-              <label class="checkbox-label">
-                <input type="checkbox" name="subjects" value="Optional"> Optional
-                <input type="text" id="optionalSubjectInput" aria-label="Optional Subject" style="width: 72px; margin-left: 3px; font-size: 11.5px; padding: 0 2px;">
-              </label>
+              <label class="checkbox-label"><input type="checkbox" name="subjects" value="Optional"> Optional <input type="text" id="optionalSubjectInput" style="width:72px;margin-left:3px;font-size:11.5px;"></label>
             </div>
           </div>
           <div class="field-row">
             <span class="field-label">Date of birth</span><span class="field-colon">:</span>
             <div class="field-input-wrap">
               <div class="date-split" data-date-group="dob">
-                <input type="text" class="date-part dd" maxlength="2" inputmode="numeric" placeholder="DD">
-                <span class="date-slash">/</span>
-                <input type="text" class="date-part mm" maxlength="2" inputmode="numeric" placeholder="MM">
-                <span class="date-slash">/</span>
+                <input type="text" class="date-part dd" maxlength="2" inputmode="numeric" placeholder="DD"> /
+                <input type="text" class="date-part mm" maxlength="2" inputmode="numeric" placeholder="MM"> /
                 <input type="text" class="date-part yyyy" maxlength="4" inputmode="numeric" placeholder="YYYY">
               </div>
             </div>
@@ -314,10 +247,8 @@
             <span class="field-label">Date of admission</span><span class="field-colon">:</span>
             <div class="field-input-wrap">
               <div class="date-split" data-date-group="admission">
-                <input type="text" class="date-part dd" maxlength="2" inputmode="numeric" placeholder="DD">
-                <span class="date-slash">/</span>
-                <input type="text" class="date-part mm" maxlength="2" inputmode="numeric" placeholder="MM">
-                <span class="date-slash">/</span>
+                <input type="text" class="date-part dd" maxlength="2" inputmode="numeric" placeholder="DD"> /
+                <input type="text" class="date-part mm" maxlength="2" inputmode="numeric" placeholder="MM"> /
                 <input type="text" class="date-part yyyy" maxlength="4" inputmode="numeric" placeholder="YYYY">
               </div>
             </div>
@@ -329,57 +260,18 @@
               <label class="checkbox-label"><input type="radio" name="sex" value="Female"> Female</label>
             </div>
           </div>
+          <div class="field-row"><span class="field-label">Previous year Annual Total Marks</span><span class="field-colon">:</span><div class="field-input-wrap"><input type="text" id="previousMarksInput"></div></div>
+          <div class="field-row"><span class="field-label">Name of the School</span><span class="field-colon">:</span><div class="field-input-wrap"><input type="text" id="schoolNameInput"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Father</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="fatherNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="fatherOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Mother</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="motherNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="motherOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Guardian</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="guardianNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="guardianOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row" style="align-items:flex-start;"><span class="field-label">Address for communication</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-direction:column;gap:4px;"><input type="text" id="addressLine1"><input type="text" id="addressLine2"></div></div>
           <div class="field-row">
-            <span class="field-label">Previous year Annual Total Marks</span><span class="field-colon">:</span>
-            <div class="field-input-wrap"><input type="text" id="previousMarksInput"></div>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Name of the School</span><span class="field-colon">:</span>
-            <div class="field-input-wrap"><input type="text" id="schoolNameInput"></div>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Name of the Father</span><span class="field-colon">:</span>
-            <div class="field-input-wrap" style="flex-wrap: nowrap; gap: 6px;">
-              <input type="text" id="fatherNameInput" style="flex: 1 1 55%;">
-              <span style="white-space: nowrap; font-size: 12px; font-weight: 600;">Occupation :</span>
-              <input type="text" id="fatherOccupationInput" style="flex: 1 1 35%;">
-            </div>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Name of the Mother</span><span class="field-colon">:</span>
-            <div class="field-input-wrap" style="flex-wrap: nowrap; gap: 6px;">
-              <input type="text" id="motherNameInput" style="flex: 1 1 55%;">
-              <span style="white-space: nowrap; font-size: 12px; font-weight: 600;">Occupation :</span>
-              <input type="text" id="motherOccupationInput" style="flex: 1 1 35%;">
-            </div>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Name of the Guardian</span><span class="field-colon">:</span>
-            <div class="field-input-wrap" style="flex-wrap: nowrap; gap: 6px;">
-              <input type="text" id="guardianNameInput" style="flex: 1 1 55%;">
-              <span style="white-space: nowrap; font-size: 12px; font-weight: 600;">Occupation :</span>
-              <input type="text" id="guardianOccupationInput" style="flex: 1 1 35%;">
-            </div>
-          </div>
-          <div class="field-row" style="align-items: flex-start;">
-            <span class="field-label" style="padding-top: 2px;">Address for communication</span><span class="field-colon" style="padding-top: 2px;">:</span>
-            <div class="field-input-wrap" style="flex-direction: column; gap: 4px;">
-              <input type="text" id="addressLine1">
-              <input type="text" id="addressLine2">
-            </div>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Phone Number <span style="color: #dc2626;">*</span></span><span class="field-colon">:</span>
-            <div class="field-input-wrap" style="flex-direction: column; align-items: stretch; gap: 2px;">
+            <span class="field-label">Phone Number <span style="color:#dc2626;">*</span></span><span class="field-colon">:</span>
+            <div class="field-input-wrap" style="flex-direction:column;align-items:stretch;gap:2px;">
               <div class="phone-boxes">
-                <div class="phone-box" id="phoneBox1">
-                  <span class="phone-num-tag">1<span style="color: #dc2626;">*</span></span>
-                  <input type="text" id="phoneInput1" inputmode="tel" maxlength="10" required placeholder="Required" oninput="validatePhone1(false)">
-                </div>
-                <div class="phone-box">
-                  <span class="phone-num-tag">2</span>
-                  <input type="text" id="phoneInput2" inputmode="tel" maxlength="10">
-                </div>
+                <div class="phone-box" id="phoneBox1"><span class="phone-num-tag">1*</span><input type="text" id="phoneInput1" inputmode="tel" maxlength="10" required oninput="validatePhone1(false)"></div>
+                <div class="phone-box"><span class="phone-num-tag">2</span><input type="text" id="phoneInput2" inputmode="tel" maxlength="10"></div>
               </div>
               <div id="phone1Error" class="phone-error-msg no-print">* தயவுசெய்து மொபைல் நம்பர் 1-ஐ கட்டாயம் உள்ளிடவும்.</div>
             </div>
@@ -401,33 +293,16 @@
       </div>
 
       <hr class="blue-divider-double">
-      <div class="maroon-banner-wrap"><span class="maroon-banner notranslate" translate="no">பெற்றோர் கவனத்திற்கு</span></div>
-      <div class="parent-info-row"><span class="parent-info-label">Student Name :</span><input type="text" id="studentNameBottom" style="max-width: 280px;" oninput="syncStudentName(this.value)"></div>
-      <div class="parent-info-row"><span class="parent-info-label">Batch &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</span><input type="text" id="batchInput" style="max-width: 280px;"></div>
-
-      <div class="qa-block tamil notranslate" translate="no">
-        <div class="qa-question">வகுப்புகள் நடைபெறும் நாட்கள் எவை?</div>
-        <div class="qa-answer">
-          <span class="arrow-bullet">➤</span>
-          <div>வாரம் தோறும் <input type="text" class="blank-day">, <input type="text" class="blank-day">, <input type="text" class="blank-day"> மற்றும் <input type="text" class="blank-day"> ஆகிய நாட்களில் வகுப்புகள் நடைபெறும்.</div>
-        </div>
-      </div>
-      <div class="qa-block tamil notranslate" translate="no">
-        <div class="qa-question">எனது மகள் / மகன் வகுப்பிற்கு வந்துள்ளாரா என்பதை எவ்வாறு தெரிந்து கொள்வது?</div>
-        <div class="qa-answer"><span class="arrow-bullet">➤</span><div>தினம்தோறும் <strong>formula Test</strong> நடத்தப்படும்.</div></div>
-      </div>
-
-      <div class="seal-grid notranslate" translate="no">
-        <div class="seal-box seal-box-1">
-          <div>IDEAL MATHS</div><div>COACHING CENTRE</div>
-          <input type="text" class="seal-date-input" value="01 JAN 2025">
-          <div>NAGERCOIL</div>
-        </div>
-        <div class="seal-text">என்ற Seal, formula Note ல் தியதியுடன் அடிக்கப்படும். formula எழுதப்பட்ட பக்கத்தின் கீழ்பகுதியில் தாங்கள் தினம் தோறும் கையொப்பமிட வேண்டும்.</div>
-        <div class="seal-box seal-box-2">
-          <div>Next Class Date :</div><div>and Time :</div><div>Test Portion :</div><div>Home Work :</div><div>Parent's Sign :</div><div>with Date :</div>
-        </div>
-        <div class="seal-text">என்ற Seal, தினம் தோறும் வகுப்பு முடிந்தவுடன் Class Note ல் அடிக்கப்பட்டிருக்கும். இதில் அடுத்த வகுப்பு நடைபெறும் நாள், நேரம் Homework மற்றும் Test பற்றிய விவரங்கள் தெரிந்து கொண்டு தவறாது கையொப்பமிட வேண்டும்.</div>
+      <div class="maroon-banner-wrap"><span class="maroon-banner">பெற்றோர் கவனத்திற்கு</span></div>
+      <div class="parent-info-row"><span class="parent-info-label">Student Name :</span><input type="text" id="studentNameBottom" style="max-width:280px;" oninput="syncStudentName(this.value)"></div>
+      <div class="parent-info-row"><span class="parent-info-label">Batch :</span><input type="text" id="batchInput" style="max-width:280px;"></div>
+      <div class="qa-block tamil"><div class="qa-question">வகுப்புகள் நடைபெறும் நாட்கள் எவை?</div><div class="qa-answer"><span class="arrow-bullet">➤</span><div>வாரம் தோறும் <input type="text" class="blank-day">, <input type="text" class="blank-day">, <input type="text" class="blank-day"> மற்றும் <input type="text" class="blank-day"> ஆகிய நாட்களில் வகுப்புகள் நடைபெறும்.</div></div></div>
+      <div class="qa-block tamil"><div class="qa-question">எனது மகள் / மகன் வகுப்பிற்கு வந்துள்ளாரா என்பதை எவ்வாறு தெரிந்து கொள்வது?</div><div class="qa-answer"><span class="arrow-bullet">➤</span><div>தினம்தோறும் <strong>formula Test</strong> நடத்தப்படும்.</div></div></div>
+      <div class="seal-grid tamil">
+        <div class="seal-box seal-box-1"><div>IDEAL MATHS</div><div>COACHING CENTRE</div><input type="text" class="seal-date-input" value="01 JAN 2025"><div>NAGERCOIL</div></div>
+        <div class="seal-text">என்ற Seal, formula Note ல் தியதியுடன் அடிக்கப்படும்.</div>
+        <div class="seal-box seal-box-2"><div>Next Class Date :</div><div>Home Work :</div><div>Parent's Sign :</div></div>
+        <div class="seal-text">என்ற Seal, தினம் தோறும் வகுப்பு முடிந்தவுடன் Class Note ல் அடிக்கப்பட்டிருக்கும்.</div>
       </div>
     </div>
 
@@ -453,36 +328,17 @@
 
   <!-- PAGE 2 -->
   <div class="a4-page" id="page2">
-    <div class="page2-content notranslate" translate="no">
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>தினம்தோறும் <strong>Formula Note</strong> லும் <strong>Class Note</strong> லும் தாங்கள் கையொப்பமிட வேண்டும். <strong>Formula Note (or) Class Note</strong> ல் <strong>Seal</strong> அடிக்கபடவில்லை எனில் தங்கள் மகள் / மகன் வகுப்பிற்கு வரவில்லை என்பதை புரிந்து கொள்க.</div></div>
+    <div class="page2-content tamil">
+      <div class="p2-item"><span class="arrow-bullet">➤</span><div>தினம்தோறும் <strong>Formula Note</strong> லும் <strong>Class Note</strong> லும் தாங்கள் கையொப்பமிட வேண்டும்.</div></div>
       <div class="p2-item"><span class="arrow-bullet">➤</span><div>தங்கள் மகள் / மகனின் தொடர் விடுப்பு <strong>whatsapp</strong> மூலம் அல்லது போன் மூலம் தெரிவிக்கப்படும்.</div></div>
       <div class="p2-heading">விடுப்பு எடுக்க நேர்ந்தால் என்ன செய்யவேண்டும்?</div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>விடுப்பை தவிர்க்கவும். தவிர்க்க முடியாத காரணங்களால் விடுப்பு எடுக்க நேர்ந்தால் தாங்கள் <strong>9843322989, 9843322968</strong> என்ற எண்ணில் தொடர்பு கொண்டு கண்டிப்பாக தகவல் தரவேண்டும்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>3 நாட்களுக்கு மேல் விடுப்பு எடுக்க நேர்ந்தால் கட்டாயமாக பெற்றோர் நேரில் வந்து தகவல் தர வேண்டும்.</div></div>
-      <div class="p2-heading">மாணவன் அதிகமதிப்பெண் பெற மேற்கொள்ளப்படும் நடவடிக்கை என்ன?</div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div><strong>Home Practice note</strong> ல் அன்று நடத்தப்பட்ட கணக்குகளை படித்து <strong>Question material use</strong> செய்து பார்க்காமல் எழுதி வர வேண்டும் அதில் பெற்றோர்கள் கையொப்பமிட வேண்டும்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>தினந்தோறும் முந்தைய நாள் நடத்தப்பட்ட பாடத்திலிருந்து வினாக்கள் <strong>Writing Practice Note</strong>-ல் எழுத வைத்து திருத்தி கொடுக்கப்படும்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div><strong>Writing Practice Note</strong> ஐ தாங்கள் நேரில் வந்துதான் பார்வையிட முடியும்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>உங்கள் வகுப்பிற்கு உரிய ஞாயிற்றுக்கிழமைகளில் தேவைக்கு ஏற்ப பாடங்கள் முடிந்தவுடனும் தேர்வுகள் நடத்தப்படும்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>தேர்வு பற்றிய விபரங்களை <strong>Class note</strong> ல் அடிக்கப்படும் <strong>Seal</strong>-ஐ பார்த்து தெரிந்துகொள்ளலாம் <strong>(or) Whatsapp</strong> மூலம் தெரிந்துகொள்ளலாம்.</div></div>
-      <div class="p2-item"><span class="arrow-bullet">➤</span><div>தேர்வுத்தாள் திருத்தி கொடுக்கப்பட்டவுடன் பெற்றோர் அதை பார்வையிட்டு கையொப்பமிட வேண்டும். தேர்வுத்தாளில் <strong>RETEST</strong> என <strong>Seal</strong>-ஐ அடித்திருந்தால் கண்டிப்பாக அந்த வார இறுதிக்குள் முடிக்க வேண்டும்.</div></div>
-      <div class="p2-heading">குறிப்பு :</div>
-      <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">ஏதேனும் காரணத்திற்காக மாணவ / மாணவரின் பெற்றோரை நேரில் வந்து பார்க்க அறிவுறுத்தினால் தவறாது சிரமம் பார்க்காமல் வர வேண்டுகிறோம்.</div></div>
-      <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">தங்கள் மகள் / மகன் உடல்நிலை குறித்து ஏதேனும் கூற வேண்டியிருப்பின் சேர்க்கையின் போது தெரிவிக்கலாம்,</div></div>
-      <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">தங்களது மகன் அல்லது மகள் முழு மதிப்பெண் அல்லது அதிக மதிப்பெண் பெறும்பட்சத்தில், அவர்களது புகைப்படத்தை விளம்பரத்திற்காகப் பயன்படுத்த தங்களது அனுமதி தேவைப்படுகிறது.</div></div>
-      <div class="p2-item"><span class="diamond-bullet">❖</span><div class="color-maroon">தங்களால் பகிரப்படும் தனிப்பட்ட தகவல்கள் மற்றும் கையொப்பம் வேறு எங்கும் பகிரப்பட மாட்டாது.</div></div>
+      <div class="p2-item"><span class="arrow-bullet">➤</span><div>விடுப்பை தவிர்க்கவும். தவிர்க்க முடியாத காரணங்களால் <strong>9843322989, 9843322968</strong> என்ற எண்ணில் தகவல் தரவேண்டும்.</div></div>
       <div class="p2-heading-centered">உறுதிமொழி</div>
-      <label class="p2-item" style="margin-top: 2px; cursor: pointer;">
-        <input type="checkbox" id="pledgeCheck1" class="pledge-checkbox" onchange="updatePledgeSignatureLock()">
-        <div>நானும் எனது மகளும் / மகனும் தெளிவாக மேற்கூறிய கருத்துக்களை ஐயமின்றி புரிந்து கொண்டோம். என்னுடைய மகள் / மகன் முன்னேற்றத்திற்கு முழு ஒத்துழைப்பு அளிப்பேன் என உறுதி அளிக்கிறேன்.</div>
-      </label>
-      <label class="no-refund-row" style="cursor: pointer;">
-        <input type="checkbox" id="pledgeCheck2" class="pledge-checkbox-box" onchange="updatePledgeSignatureLock()">
-        <div class="no-refund-box">தாங்கள் செலுத்தும் கல்வி கட்டணம் எக்காரணத்தை கொண்டும் திருப்பி தரப்பட மாட்டாது.</div>
-      </label>
+      <label class="p2-item" style="cursor:pointer;"><input type="checkbox" id="pledgeCheck1" class="pledge-checkbox" onchange="updatePledgeSignatureLock()"><div>நானும் எனது மகளும் / மகனும் தெளிவாக மேற்கூறிய கருத்துக்களை புரிந்து கொண்டோம்.</div></label>
+      <label class="no-refund-row" style="cursor:pointer;"><input type="checkbox" id="pledgeCheck2" class="pledge-checkbox-box" onchange="updatePledgeSignatureLock()"><div class="no-refund-box">தாங்கள் செலுத்தும் கல்வி கட்டணம் எக்காரணத்தை கொண்டும் திருப்பி தரப்பட மாட்டாது.</div></label>
     </div>
 
-    <div class="signature-row tamil notranslate" translate="no">
+    <div class="signature-row tamil">
       <div class="sig-box">
         <div class="sig-pad-wrap locked" id="sigWrapStudent2">
           <canvas id="sigCanvasStudent2" class="sig-canvas"></canvas>
@@ -505,12 +361,8 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyv08kySNeopDhBTuOfMhFlpKwPHp0YC-Qf1hOxUpmfF7Xaw-g-EV5y93VeNECkpp0j/exec";
-
-    const PHOTO_MAX_DIMENSION = 480;
-    const PHOTO_JPEG_QUALITY = 0.55;
-    const PHOTO_TARGET_MAX_CHARS = 320000;
-
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyMGxeRJnz261t_KEnpyqxqhlZFhh_CuOwcf_ef76AcON9iOmeJkIjRFFvNavsFYlrc5A/exec";
+    const PHOTO_MAX_DIMENSION = 480, PHOTO_JPEG_QUALITY = 0.55, PHOTO_TARGET_MAX_CHARS = 320000;
     const canvasHasDrawn = { sigCanvasStudent1: false, sigCanvasParent1: false, sigCanvasStudent2: false, sigCanvasParent2: false };
     const SIG_PAIRS = [
       { canvasId: 'sigCanvasStudent1', imgId: 'sigImgStudent1' },
@@ -530,10 +382,10 @@
     }
 
     function syncStudentName(val) {
-      const top = document.getElementById('studentNameTop');
-      const bottom = document.getElementById('studentNameBottom');
-      if (top && top.value !== val) top.value = val;
-      if (bottom && bottom.value !== val) bottom.value = val;
+      ['studentNameTop', 'studentNameBottom'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
     }
 
     function setSubmitStatus(type, message) {
@@ -541,8 +393,7 @@
       if (!el) return;
       el.className = 'submit-status no-print';
       if (!type || !message) { el.textContent = ''; return; }
-      el.classList.add(type);
-      el.textContent = message;
+      el.classList.add(type); el.textContent = message;
     }
 
     function getDateSplitValue(groupName) {
@@ -553,15 +404,11 @@
     }
 
     function resetForm() {
-      document.querySelectorAll('input[type="text"]').forEach((el) => {
-        if (!el.classList.contains('seal-date-input')) el.value = '';
-      });
+      document.querySelectorAll('input[type="text"]').forEach((el) => { if (!el.classList.contains('seal-date-input')) el.value = ''; });
       document.querySelectorAll('input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled)').forEach((el) => { el.checked = false; });
       removePhoto();
       SIG_PAIRS.forEach((p) => clearSignature(p.canvasId));
       updatePledgeSignatureLock();
-      document.getElementById('phoneBox1')?.classList.remove('is-invalid');
-      document.getElementById('phone1Error')?.classList.remove('visible');
       setSubmitStatus('', '');
     }
 
@@ -569,13 +416,12 @@
       const input = document.getElementById('phoneInput1');
       const box = document.getElementById('phoneBox1');
       const err = document.getElementById('phone1Error');
-      if (!input || !box || !err) return true;
       input.value = input.value.replace(/\D/g, '');
-      const isValid = input.value.trim().length === 10;
-      box.classList.toggle('is-invalid', !isValid && (focusOnError || input.value.length > 0));
-      err.classList.toggle('visible', !isValid && (focusOnError || input.value.length > 0));
-      if (!isValid && focusOnError) { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); input.focus(); }
-      return isValid;
+      const ok = input.value.trim().length === 10;
+      box.classList.toggle('is-invalid', !ok && (focusOnError || input.value.length > 0));
+      err.classList.toggle('visible', !ok && (focusOnError || input.value.length > 0));
+      if (!ok && focusOnError) { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); input.focus(); }
+      return ok;
     }
 
     function handlePrintClick() {
@@ -597,9 +443,6 @@
             input.value = input.value.replace(/\D/g, '');
             if (input.value.length >= parseInt(input.getAttribute('maxlength'), 10) && idx < inputs.length - 1) inputs[idx + 1].focus();
           });
-          input.addEventListener('keydown', (e) => {
-            if (e.key === 'Backspace' && !input.value.length && idx > 0) inputs[idx - 1].focus();
-          });
         });
       });
     }
@@ -611,18 +454,9 @@
           let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
           if (w > h && w > PHOTO_MAX_DIMENSION) { h = Math.round((h * PHOTO_MAX_DIMENSION) / w); w = PHOTO_MAX_DIMENSION; }
           else if (h >= w && h > PHOTO_MAX_DIMENSION) { w = Math.round((w * PHOTO_MAX_DIMENSION) / h); h = PHOTO_MAX_DIMENSION; }
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          let q = PHOTO_JPEG_QUALITY, out = dataUrl;
-          for (let i = 0; i < 3; i++) {
-            canvas.width = Math.max(1, w); canvas.height = Math.max(1, h);
-            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            out = canvas.toDataURL('image/jpeg', q);
-            if (out.length <= PHOTO_TARGET_MAX_CHARS) break;
-            q = Math.max(0.35, q - 0.1); w = Math.round(w * 0.8); h = Math.round(h * 0.8);
-          }
-          resolve(out);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', PHOTO_JPEG_QUALITY));
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
@@ -636,7 +470,7 @@
       reader.onload = async (e) => {
         const url = await compressImageDataUrl(e.target.result);
         const preview = document.getElementById('photoPreview');
-        if (preview) { preview.src = url; preview.style.display = 'block'; }
+        preview.src = url; preview.style.display = 'block';
         document.getElementById('photoPlaceholder').style.display = 'none';
         document.getElementById('photoBox').classList.add('has-photo');
       };
@@ -645,26 +479,22 @@
 
     function removePhoto() {
       const preview = document.getElementById('photoPreview');
-      if (preview) { preview.removeAttribute('src'); preview.style.display = 'none'; }
+      preview.removeAttribute('src'); preview.style.display = 'none';
       document.getElementById('photoPlaceholder').style.display = 'flex';
       document.getElementById('photoBox').classList.remove('has-photo');
-      document.getElementById('cameraInput').value = '';
-      document.getElementById('galleryInput').value = '';
     }
 
     function initSignaturePad(canvasId) {
       const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let drawing = false;
       function resize() {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+        canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
       }
       function pos(e) {
         const r = canvas.getBoundingClientRect();
@@ -672,10 +502,9 @@
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
         return { x: cx - r.left, y: cy - r.top };
       }
-      resize();
-      window.addEventListener('resize', resize);
-      canvas.addEventListener('mousedown', (e) => { e.preventDefault(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-      canvas.addEventListener('mousemove', (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      resize(); window.addEventListener('resize', resize);
+      canvas.addEventListener('mousedown', (e) => { drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
       window.addEventListener('mouseup', () => { drawing = false; });
       canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
       canvas.addEventListener('touchmove', (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
@@ -684,18 +513,44 @@
 
     function clearSignature(canvasId) {
       const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
       canvasHasDrawn[canvasId] = false;
-      const pair = SIG_PAIRS.find((p) => p.canvasId === canvasId);
-      if (pair) document.getElementById(pair.imgId)?.removeAttribute('src');
     }
 
-    function dataUrlToPayload(dataUrl, fallbackMime = 'image/jpeg') {
+    function dataUrlToPayload(dataUrl, fallbackMime = 'image/png') {
       if (!dataUrl || !dataUrl.startsWith('data:')) return null;
       const idx = dataUrl.indexOf(',');
-      if (idx === -1) return null;
       return { mimeType: dataUrl.slice(5, idx).split(';')[0] || fallbackMime, base64: dataUrl.slice(idx + 1) };
+    }
+
+    function getBestSignatureCanvas_(primaryId, secondaryId) {
+      const c1 = document.getElementById(primaryId), c2 = document.getElementById(secondaryId);
+      if (canvasHasDrawn[secondaryId] && c2 && c2.width > 0) return c2;
+      if (canvasHasDrawn[primaryId] && c1 && c1.width > 0) return c1;
+      return null;
+    }
+
+    async function generateFormPdfPayload_() {
+      if (typeof html2pdf === 'undefined') return null;
+      prepareSignaturesForPrint();
+      document.body.classList.add('pdf-mode');
+      try {
+        const wrapper = document.createElement('div');
+        wrapper.appendChild(document.getElementById('page1').cloneNode(true));
+        wrapper.appendChild(document.getElementById('page2').cloneNode(true));
+
+        const opt = {
+          margin: 4,
+          filename: 'admission_form.pdf',
+          image: { type: 'jpeg', quality: 0.85 },
+          html2canvas: { scale: 1.5, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        const dataUri = await html2pdf().set(opt).from(wrapper).outputPdf('datauristring');
+        return dataUrlToPayload(dataUri, 'application/pdf');
+      } finally {
+        document.body.classList.remove('pdf-mode');
+      }
     }
 
     async function submitToGoogleSheet() {
@@ -706,51 +561,46 @@
 
       const photoPreview = document.getElementById('photoPreview');
       const photoObj = (photoPreview && photoPreview.style.display !== 'none') ? dataUrlToPayload(photoPreview.getAttribute('src') || '', 'image/jpeg') : null;
-      const stuSigCanvas = canvasHasDrawn.sigCanvasStudent1 ? document.getElementById('sigCanvasStudent1') : (canvasHasDrawn.sigCanvasStudent2 ? document.getElementById('sigCanvasStudent2') : null);
-      const parSigCanvas = canvasHasDrawn.sigCanvasParent1 ? document.getElementById('sigCanvasParent1') : (canvasHasDrawn.sigCanvasParent2 ? document.getElementById('sigCanvasParent2') : null);
-
-      const payload = {
-        action: 'create',
-        studentName: document.getElementById('studentNameTop')?.value.trim() || '',
-        standard: checkedRadio('standard'),
-        board: checkedRadio('board'),
-        subjects: checkedList('subjects').join(', '),
-        optionalSubjects: document.getElementById('optionalSubjectInput')?.value.trim() || '',
-        schoolName: document.getElementById('schoolNameInput')?.value.trim() || '',
-        dob: getDateSplitValue('dob'),
-        admissionDate: getDateSplitValue('admission'),
-        sex: checkedRadio('sex'),
-        previousMarks: document.getElementById('previousMarksInput')?.value.trim() || '',
-        fatherName: document.getElementById('fatherNameInput')?.value.trim() || '',
-        fatherOccupation: document.getElementById('fatherOccupationInput')?.value.trim() || '',
-        motherName: document.getElementById('motherNameInput')?.value.trim() || '',
-        motherOccupation: document.getElementById('motherOccupationInput')?.value.trim() || '',
-        guardianName: document.getElementById('guardianNameInput')?.value.trim() || '',
-        guardianOccupation: document.getElementById('guardianOccupationInput')?.value.trim() || '',
-        phone: document.getElementById('phoneInput1')?.value.trim() || '',
-        phone2: document.getElementById('phoneInput2')?.value.trim() || '',
-        address: [document.getElementById('addressLine1')?.value.trim() || '', document.getElementById('addressLine2')?.value.trim() || ''].filter(Boolean).join(', '),
-        batch: document.getElementById('batchInput')?.value.trim() || '',
-        referredBy: checkedList('referredBy').join(', '),
-        photo: photoObj,
-        studentSignature: stuSigCanvas ? dataUrlToPayload(stuSigCanvas.toDataURL('image/png'), 'image/png') : null,
-        parentSignature: parSigCanvas ? dataUrlToPayload(parSigCanvas.toDataURL('image/png'), 'image/png') : null,
-        status: 'Active'
-      };
+      const stuSigCanvas = getBestSignatureCanvas_('sigCanvasStudent1', 'sigCanvasStudent2');
+      const parSigCanvas = getBestSignatureCanvas_('sigCanvasParent1', 'sigCanvasParent2');
 
       try {
-        btn.disabled = true; btn.textContent = '⏳ Sending...';
+        btn.disabled = true; btn.textContent = '⏳ Creating PDF & Sending...';
+        const pdfPayload = await generateFormPdfPayload_();
+
+        const payload = {
+          action: 'create',
+          studentName: document.getElementById('studentNameTop')?.value.trim() || '',
+          standard: checkedRadio('standard'),
+          board: checkedRadio('board'),
+          subjects: checkedList('subjects').join(', '),
+          optionalSubjects: document.getElementById('optionalSubjectInput')?.value.trim() || '',
+          schoolName: document.getElementById('schoolNameInput')?.value.trim() || '',
+          dob: getDateSplitValue('dob'),
+          admissionDate: getDateSplitValue('admission'),
+          sex: checkedRadio('sex'),
+          fatherName: document.getElementById('fatherNameInput')?.value.trim() || '',
+          motherName: document.getElementById('motherNameInput')?.value.trim() || '',
+          phone: document.getElementById('phoneInput1')?.value.trim() || '',
+          phone2: document.getElementById('phoneInput2')?.value.trim() || '',
+          photo: photoObj,
+          studentSignature: stuSigCanvas ? dataUrlToPayload(stuSigCanvas.toDataURL('image/png'), 'image/png') : null,
+          parentSignature: parSigCanvas ? dataUrlToPayload(parSigCanvas.toDataURL('image/png'), 'image/png') : null,
+          pdf: pdfPayload,
+          status: 'Active'
+        };
+
         await fetch(WEB_APP_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        setSubmitStatus('success', '✅ விவரங்கள் Google Sheet-ல் சேர்க்கப்பட்டன! Student ID தானாக உருவாகியிருக்கும்.');
+        setSubmitStatus('success', '✅ Sheet + Drive PDF சேமிக்கப்பட்டது! (Admissions Col S / Batch Col P-ல் PDF Link வரும்).');
       } catch (err) {
         setSubmitStatus('error', '❌ அனுப்ப முடியவில்லை: ' + (err?.message || 'Network error'));
       } finally {
-        btn.disabled = false; btn.textContent = '📤 Submit to Sheet';
+        btn.disabled = false; btn.textContent = '📤 Submit to Sheet + PDF';
       }
     }
 
