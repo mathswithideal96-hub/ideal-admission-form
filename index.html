@@ -94,6 +94,8 @@
     .field-label { flex: 0 0 182px; font-weight: 600; color: #111827; }
     .field-colon { flex: 0 0 8px; font-weight: 700; }
     .field-input-wrap { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .occ-row { flex-wrap: nowrap; gap: 6px; }
+    .occ-label { white-space: nowrap; font-size: 12px; font-weight: 600; }
 
     input[type="text"] {
       width: 100%; border: none; border-bottom: 1px solid #475569; background-color: transparent;
@@ -101,34 +103,34 @@
     }
     input[type="text"]:focus { border-bottom-color: #2A3B8F; background-color: #f8fafc; }
 
-    .checkbox-label { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; cursor: pointer; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .checkbox-label.is-disabled { opacity: 0.45; cursor: not-allowed; color: #64748b; }
-    .checkbox-label input[type="checkbox"] { width: 12.5px; height: 12.5px; accent-color: #2A3B8F; cursor: pointer; }
+    .checkbox-label input[type="checkbox"] { width: 13px; height: 13px; accent-color: #2A3B8F; cursor: pointer; flex-shrink: 0; }
     .checkbox-label input[type="checkbox"]:disabled { cursor: not-allowed; }
     .checkbox-label input[type="radio"] {
-      -webkit-appearance: none; appearance: none; width: 12.5px; height: 12.5px;
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
       border: 1.5px solid #475569; border-radius: 2px; background: #fff; cursor: pointer;
       display: inline-grid; place-content: center; flex-shrink: 0;
     }
     .checkbox-label input[type="radio"]:checked { background-color: #2A3B8F; border-color: #2A3B8F; }
     .checkbox-label input[type="radio"]:checked::after { content: "✓"; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 1; }
 
-    .date-split { display: inline-flex; align-items: center; border-bottom: 1px solid #475569; padding-bottom: 1px; gap: 1px; }
-    .date-split input[type="text"].date-part { border: none; background: transparent; text-align: center; padding: 1px 0; font-size: 12px; outline: none; }
-    .date-split input[type="text"].date-part.dd, .date-split input[type="text"].date-part.mm { width: 24px; }
-    .date-split input[type="text"].date-part.yyyy { width: 42px; }
+    .date-split { display: inline-flex; align-items: center; border-bottom: 1px solid #475569; padding-bottom: 1px; gap: 2px; }
+    .date-split input[type="text"].date-part { border: none; background: transparent; text-align: center; padding: 2px 0; font-size: 12.5px; outline: none; }
+    .date-split input[type="text"].date-part.dd, .date-split input[type="text"].date-part.mm { width: 28px; }
+    .date-split input[type="text"].date-part.yyyy { width: 48px; }
     .date-slash { font-size: 12px; font-weight: 700; color: #334155; }
 
     .phone-boxes { display: flex; align-items: center; gap: 8px; width: 100%; }
-    .phone-box { flex: 1 1 0; display: flex; align-items: center; border: 1px solid #111827; height: 22px; background: #fff; }
-    .phone-num-tag { width: 19px; height: 100%; border-right: 1px solid #111827; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; background: #f8fafc; flex-shrink: 0; }
-    .phone-box input[type="text"] { border-bottom: none; height: 100%; padding: 0 5px; font-size: 12.5px; }
+    .phone-box { flex: 1 1 0; display: flex; align-items: center; border: 1px solid #111827; height: 24px; background: #fff; }
+    .phone-num-tag { width: 22px; height: 100%; border-right: 1px solid #111827; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; background: #f8fafc; flex-shrink: 0; }
+    .phone-box input[type="text"] { border-bottom: none; height: 100%; padding: 0 6px; font-size: 12.5px; }
 
     .form-side-col { flex: 0 0 155px; width: 155px; display: flex; flex-direction: column; gap: 6px; }
     .referred-box { width: 100%; border: 1.5px solid #C0262D; border-radius: 2px; background: #fff; overflow: hidden; }
     .referred-header { background: #C0262D; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; padding: 4px 6px; }
     .referred-list { padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: #C0262D; font-weight: 600; }
-    .referred-list .checkbox-label { align-items: flex-start; color: #C0262D; }
+    .referred-list .checkbox-label { align-items: flex-start; color: #C0262D; white-space: normal; }
     .referred-list input[type="checkbox"] { accent-color: #C0262D; margin-top: 1px; }
 
     .maroon-banner-wrap { display: flex; justify-content: center; margin: 2px 0 6px 0; }
@@ -181,6 +183,41 @@
     body.pdf-mode .sig-print-img { display: block !important; opacity: 1 !important; }
     body.pdf-mode .sig-pad-wrap { border: none !important; border-bottom: 1px solid #111827 !important; background: transparent !important; opacity: 1 !important; }
     body.pdf-mode .a4-page { box-shadow: none !important; margin: 0 !important; overflow: visible !important; }
+
+    @media screen and (max-width: 768px) {
+      body { padding: 8px 6px 32px 6px; gap: 12px; }
+      .toolbar { padding: 10px; }
+      .toolbar-actions { width: 100%; }
+      .btn { flex: 1 1 auto; justify-content: center; }
+      .a4-page { width: 100%; min-height: auto; padding: 12px 10px; gap: 14px; }
+      .top-header-row { flex-direction: column; align-items: center; }
+      .logo-banner-box { height: 64px; }
+      .magenta-bar { font-size: 10px; }
+      .photo-box { width: 130px; height: 145px; flex: 0 0 auto; }
+      .form-main-grid { flex-direction: column; gap: 12px; }
+      .field-row { flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 0; border-bottom: 1px dashed #e2e8f0; }
+      .field-label { flex: none; font-size: 13px; color: #1e3a5f; }
+      .field-colon { display: none; }
+      .field-input-wrap { gap: 8px 12px; }
+      .checkbox-label { font-size: 13px; }
+      .occ-row { flex-wrap: wrap; gap: 6px; }
+      .occ-row > input[type="text"] { flex: 1 1 100%; }
+      .phone-boxes { flex-direction: column; align-items: stretch; gap: 6px; }
+      .phone-box { height: 34px; }
+      .form-side-col { flex: none; width: 100%; }
+      .referred-list { flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
+      .parent-info-row { flex-direction: column; align-items: stretch; gap: 3px; }
+      .parent-info-row input[type="text"] { max-width: 100% !important; }
+      .blank-day { width: 90px; margin: 2px 0; }
+      .seal-grid { grid-template-columns: 1fr; gap: 8px; }
+      .seal-box-1, .seal-box-2 { width: 100%; text-align: center; }
+      .signature-row { flex-direction: column; align-items: stretch; gap: 14px; padding: 8px 0 0 0; }
+      .sig-box { width: 100%; max-width: 100%; }
+      .sig-pad-wrap { height: 84px; }
+      .page2-content { font-size: 13px; line-height: 1.6; gap: 9px; }
+      .no-refund-row { align-items: flex-start; }
+      .no-refund-box { font-size: 12.5px; text-align: left; }
+    }
 
     @page { size: A4; margin: 5mm; }
     @media print {
@@ -310,9 +347,9 @@
           </div>
           <div class="field-row"><span class="field-label">Previous year Annual Total Marks</span><span class="field-colon">:</span><div class="field-input-wrap"><input type="text" id="previousMarksInput"></div></div>
           <div class="field-row"><span class="field-label">Name of the School</span><span class="field-colon">:</span><div class="field-input-wrap"><input type="text" id="schoolNameInput"></div></div>
-          <div class="field-row"><span class="field-label">Name of the Father</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="fatherNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="fatherOccupationInput" style="flex:1 1 35%;"></div></div>
-          <div class="field-row"><span class="field-label">Name of the Mother</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="motherNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="motherOccupationInput" style="flex:1 1 35%;"></div></div>
-          <div class="field-row"><span class="field-label">Name of the Guardian</span><span class="field-colon">:</span><div class="field-input-wrap" style="flex-wrap:nowrap;gap:6px;"><input type="text" id="guardianNameInput" style="flex:1 1 55%;"><span style="white-space:nowrap;font-size:12px;font-weight:600;">Occupation :</span><input type="text" id="guardianOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Father</span><span class="field-colon">:</span><div class="field-input-wrap occ-row"><input type="text" id="fatherNameInput" style="flex:1 1 55%;"><span class="occ-label">Occupation :</span><input type="text" id="fatherOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Mother</span><span class="field-colon">:</span><div class="field-input-wrap occ-row"><input type="text" id="motherNameInput" style="flex:1 1 55%;"><span class="occ-label">Occupation :</span><input type="text" id="motherOccupationInput" style="flex:1 1 35%;"></div></div>
+          <div class="field-row"><span class="field-label">Name of the Guardian</span><span class="field-colon">:</span><div class="field-input-wrap occ-row"><input type="text" id="guardianNameInput" style="flex:1 1 55%;"><span class="occ-label">Occupation :</span><input type="text" id="guardianOccupationInput" style="flex:1 1 35%;"></div></div>
           <div class="field-row" style="align-items:flex-start;"><span class="field-label" style="padding-top:2px;">Address for communication</span><span class="field-colon" style="padding-top:2px;">:</span><div class="field-input-wrap" style="flex-direction:column;gap:4px;"><input type="text" id="addressLine1"><input type="text" id="addressLine2"></div></div>
           <div class="field-row">
             <span class="field-label">Phone Number <span style="color:#dc2626;">*</span></span><span class="field-colon">:</span>
