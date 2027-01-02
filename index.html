@@ -449,14 +449,22 @@
       { canvasId: 'sigCanvasParent2', imgId: 'sigImgParent2' }
     ];
 
-    function prepareSignaturesForPrint() {
-      SIG_PAIRS.forEach(({ canvasId, imgId }) => {
+    async function prepareSignaturesForPrint() {
+      const promises = SIG_PAIRS.map(async ({ canvasId, imgId }) => {
         const canvas = document.getElementById(canvasId);
         const img = document.getElementById(imgId);
         if (!canvas || !img) return;
-        if (canvasHasDrawn[canvasId] && canvas.width > 0) img.src = canvas.toDataURL('image/png');
-        else img.removeAttribute('src');
+        if (canvasHasDrawn[canvasId] && canvas.width > 0) {
+          const dataUrl = canvas.toDataURL('image/png');
+          img.src = dataUrl;
+          if (img.decode) {
+            try { await img.decode(); } catch (_) {}
+          }
+        } else {
+          img.removeAttribute('src');
+        }
       });
+      await Promise.all(promises);
     }
 
     function syncStudentName(val) {
@@ -508,9 +516,9 @@
       return ok;
     }
 
-    function handlePrintClick() {
+    async function handlePrintClick() {
       if (!validatePhone1(true)) return;
-      prepareSignaturesForPrint();
+      await prepareSignaturesForPrint();
       window.print();
     }
 
@@ -596,25 +604,52 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let drawing = false;
+      let lastW = 0, lastH = 0;
+
       function resize() {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
+        const nextW = Math.round(rect.width * dpr);
+        const nextH = Math.round(rect.height * dpr);
+        if (nextW === lastW && nextH === lastH && canvas.width > 0) return;
+
+        let backup = null;
+        if (canvasHasDrawn[canvasId] && canvas.width > 0 && canvas.height > 0) {
+          backup = document.createElement('canvas');
+          backup.width = canvas.width;
+          backup.height = canvas.height;
+          backup.getContext('2d').drawImage(canvas, 0, 0);
+        }
+
+        canvas.width = nextW;
+        canvas.height = nextH;
+        lastW = nextW;
+        lastH = nextH;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (backup) {
+          ctx.drawImage(backup, 0, 0, rect.width, rect.height);
+        }
       }
+
       function pos(e) {
         const r = canvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
         return { x: cx - r.left, y: cy - r.top };
       }
-      resize(); window.addEventListener('resize', resize);
-      canvas.addEventListener('mousedown', (e) => { e.preventDefault(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+
+      resize();
+      window.addEventListener('resize', resize);
+      canvas.addEventListener('mousedown', (e) => { e.preventDefault(); resize(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
       canvas.addEventListener('mousemove', (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
       window.addEventListener('mouseup', () => { drawing = false; });
-      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); resize(); drawing = true; canvasHasDrawn[canvasId] = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
       canvas.addEventListener('touchmove', (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
       canvas.addEventListener('touchend', () => { drawing = false; });
     }
@@ -644,7 +679,7 @@
 
     async function generateFormPdfPayload_() {
       if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) return null;
-      prepareSignaturesForPrint();
+      await prepareSignaturesForPrint();
       document.body.classList.add('pdf-mode');
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
@@ -731,7 +766,8 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        setSubmitStatus('success', '✅ Sheet + 2-Page Drive PDF சேமிக்கப்பட்டது! (Admissions Col S / Batch Col P-ல் PDF Link வரும்).');
+        const mediaSummary = `Photo: ${photoObj ? 'OK' : 'No'} | StuSign: ${stuSigCanvas ? 'OK' : 'No'} | ParSign: ${parSigCanvas ? 'OK' : 'No'} | PDF: ${pdfPayload ? 'OK' : 'No'}`;
+        setSubmitStatus('success', `✅ Sheet + 2-Page Drive PDF சேமிக்கப்பட்டது! (${mediaSummary})`);
       } catch (err) {
         setSubmitStatus('error', '❌ அனுப்ப முடியவில்லை: ' + (err?.message || 'Network error'));
       } finally {
@@ -739,7 +775,7 @@
       }
     }
 
-    window.addEventListener('beforeprint', prepareSignaturesForPrint);
+    window.addEventListener('beforeprint', () => { prepareSignaturesForPrint(); });
     window.addEventListener('DOMContentLoaded', () => {
       initDateSplitInputs();
       SIG_PAIRS.forEach((p) => initSignaturePad(p.canvasId));
