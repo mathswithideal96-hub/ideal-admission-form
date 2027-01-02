@@ -106,7 +106,9 @@
     input[type="text"]:focus { border-bottom-color: #2A3B8F; background-color: #f8fafc; }
 
     .checkbox-label { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; cursor: pointer; }
+    .checkbox-label.is-disabled { opacity: 0.45; cursor: not-allowed; color: #64748b; }
     .checkbox-label input[type="checkbox"] { width: 12.5px; height: 12.5px; accent-color: #2A3B8F; cursor: pointer; }
+    .checkbox-label input[type="checkbox"]:disabled { cursor: not-allowed; }
     .checkbox-label input[type="radio"] {
       -webkit-appearance: none; appearance: none; width: 12.5px; height: 12.5px;
       border: 1.5px solid #475569; border-radius: 2px; background: #fff; cursor: pointer;
@@ -285,8 +287,8 @@
           <div class="field-row" style="align-items: flex-start;">
             <span class="field-label" style="padding-top: 1px;">Subjects</span><span class="field-colon" style="padding-top: 1px;">:</span>
             <div class="field-input-wrap" style="row-gap: 4px; column-gap: 10px;">
-              <label class="checkbox-label"><input type="checkbox" name="subjects" value="Tamil"> Tamil</label>
-              <label class="checkbox-label"><input type="checkbox" name="subjects" value="English"> English</label>
+              <label class="checkbox-label is-disabled" title="Disabled"><input type="checkbox" name="subjects" value="Tamil" disabled> Tamil</label>
+              <label class="checkbox-label is-disabled" title="Disabled"><input type="checkbox" name="subjects" value="English" disabled> English</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Maths"> Maths</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Science"> Science</label>
               <label class="checkbox-label"><input type="checkbox" name="subjects" value="Social Science"> Social Science</label>
@@ -503,8 +505,7 @@
   </div>
 
   <script>
-    // Deploy செய்தவுடன் கிடைக்கும் புதிய Web App URL-ஐ இங்கே மாற்றுங்கள்:
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzwdD74z7qMEgLN84Fw1NfVY6h50Qzz4atm5_LFbzntL11ByIJfaCsGUQPHko6GbUGu/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyv08kySNeopDhBTuOfMhFlpKwPHp0YC-Qf1hOxUpmfF7Xaw-g-EV5y93VeNECkpp0j/exec";
 
     const PHOTO_MAX_DIMENSION = 480;
     const PHOTO_JPEG_QUALITY = 0.55;
@@ -555,7 +556,7 @@
       document.querySelectorAll('input[type="text"]').forEach((el) => {
         if (!el.classList.contains('seal-date-input')) el.value = '';
       });
-      document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach((el) => { el.checked = false; });
+      document.querySelectorAll('input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled)').forEach((el) => { el.checked = false; });
       removePhoto();
       SIG_PAIRS.forEach((p) => clearSignature(p.canvasId));
       updatePledgeSignatureLock();
@@ -701,7 +702,7 @@
       if (!validatePhone1(true)) { setSubmitStatus('error', '10 இலக்க Phone Number 1-ஐ உள்ளிடவும்.'); return; }
       const btn = document.getElementById('submitSheetBtn');
       const checkedRadio = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
-      const checkedList = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+      const checkedList = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked:not(:disabled)`)).map((el) => el.value);
 
       const photoPreview = document.getElementById('photoPreview');
       const photoObj = (photoPreview && photoPreview.style.display !== 'none') ? dataUrlToPayload(photoPreview.getAttribute('src') || '', 'image/jpeg') : null;
